@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot</title>
+    <style>
+        body{
+            background-color: rgb(23, 4, 92);
+        }
+.style{
+    margin: 5% auto;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid blueviolet;
+    background-color: rgb(195, 188, 231);
+    height: auto;
+    min-height: 200px;
+    width: 300px;
+    padding-bottom: 4%;
+    border-radius: 15px;
+    background-image: url(img/download.jpeg);
+    background-size: cover;
+    background-repeat: repeat;
+}
+.style > .pic{
+    /* border: 1px solid black; */
+    height: 19vh;
+    width: 41.5%;
+    border-radius: 50%;
+    background-image: url(img/Oct\ 5\,\ 2025\,\ 08_32_27\ AM.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 3% auto;
+}
+.style > h1{
+    background-color: rgb(252, 252, 252);
+}
+.style > ul{
+    list-style: none;   
+    /* border: 1px solid; */
+}
+.style > ul > li {
+    border-radius: 15px;
+    margin-top:4%;
+    height: 5vh;
+    min-width: 50px;
+    max-width: fit-content;
+    padding: 0% 5%;
+    background-color: aliceblue;
+    display: flex;
+    align-items: center;
+    /* margin-right: 20%;
+    margin-left: -8%; */
+}
+.style >#message{
+    border: none;
+    outline: none;
+    border-radius: 15px;
+    margin-top: 30%;
+    width: 70%;
+    height: 5vh;
+    padding: 0% 2%;
+    background-color: whitesmoke;
+    padding-left: 3%;
+    font-size: large;
+}
+#list > .message1{
+    background-color: rgb(56, 22, 206);
+    color: aliceblue;
+    display: flex;
+    justify-self: end;
+    margin-right: 14%;
+}
+     </style>
+</head>
+<body>
+    <div class="style">
+        <div class="pic"></div>
+    <h1>ChatBot</h1>
+    <ul id="list">
+    </ul>
+    <div id="bot" style="display: none;">typing...</div>
+    <input type="text" onkeydown="sendMessage()" placeholder="Type a message" id="message">
+</div>
+    <script>
+        
+        function sendMessage (){
+            let list = document.getElementById('list');
+        let bot = document.getElementById('bot');
+        let input = document.getElementById('message').value;
+        // let str = document.getElementById('message').value;
+        // let message = input.charAt(0).toUpperCase() + input.slice(1);
+        console.log(message); // "Hello"
+
+        // let array = [...input];
+        // array[0].toUppercase;
+        // console.log(array);
+        
+        let greetings = [
+  "hi", "hello", "hey", "bolo", "namaste", "salaam", 
+  "yo", "hi there", "hey there", "hola", "wassup", 
+  "what’s up", "sup", "howdy", "greetings", 
+  "hare", "hi buddy", "hi friend", "hey bro", 
+  "hello ji", "namaskar", "yo bro", "hi man"
+];
+
+        let responses = [
+  "theek", "fine", "good", "acha", "ok", "okay", "thik", "mast", 
+  "badiya", "great", "awesome", "perfect", "sahi", "cool", 
+  "chill", "superb", "alright", "wonderful", "nice", "fantastic", 
+  "excellent", "fit", "bohot acha", "sab theek", "all good"
+];
+            if(event.key === "Enter"){
+            console.log("Enter");
+            bot.style.display = "block"
+                if(greetings.indexOf(message.value.toLowerCase()) !== -1){
+                    let message = input.charAt(0).toUpperCase() + input.slice(1);
+                    list.innerHTML += `<li class="message1">${message} </li>`
+                    setTimeout (function(){
+                        list.innerHTML += "<li>Hello </li>"
+                        // bot.style.display = 'none'
+                        
+                    }, 2000);
+                    setTimeout (function(){
+                        bot.style.display = 'none'                
+                    }, 1500)
+
+
+                    setTimeout (function(){
+                        bot.style.display = 'block'                
+                    }, 3000)
+                    
+                    setTimeout (function(){
+                        
+                        list.innerHTML +=`<li>kaise hain ap </li>` 
+                      bot.style.display = 'none'
+                    }, 4000)
+
+
+
+
+                    console.log('kiya kaam hai');}
+                else if(responses.indexOf(message.value.toLowerCase()) !== -1){
+                    let message = input.charAt(0).toUpperCase() + input.slice(1);
+                    list.innerHTML += `<li class="message1">${message} </li>`
+                    setTimeout (function(){
+                        list.innerHTML += `<li> Great </li>` 
+                        bot.style.display = 'none'
+                        
+                    }, 2000);
+                    console.log('kiya');  
+                }else{
+                    console.log('Mujh ko samjh nhi arha');
+                }
+                message.value = ""
+        }
+        
+        }
+        
+    </script>
+</body>
+</html>
